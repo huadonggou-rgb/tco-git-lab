@@ -1,0 +1,10 @@
+node_modules/
+.tools/
+release/
+release-mac/
+安装包/
+备份/
+.verify-install/
+.DS_Store
+Thumbs.db
+*.log

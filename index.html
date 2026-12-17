@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="象驾 TCO 智能评估工作台——卡车全生命周期成本计算与多车型对比">
+  <title>象驾 TCO · 智能评估工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21h-4v-.08a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3v-4h.08a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3h4v.08a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.13.6.62 1.05 1.22 1.13H21v4h-.08a1.7 1.7 0 0 0-1.52.87z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1 .7-1.7 1.2-1.7 2.5M12 17h.01"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-7h8v7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l3.5-.7L20 6.8 17.2 4 4.7 16.5z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C10 3 4 7 4 14c0 4 3 6 6 6 7 0 10-7 10-17zM4 21c3-6 7-9 12-12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  </svg>
+
+  <section id="loginView" class="login-view">
+    <div class="login-brand-panel">
+      <div class="login-brand-top">
+        <div class="brand-logo brand-logo-light"><span class="brand-mark"><svg><use href="#i-compare"/></svg></span><span>象驾 <b>TCO</b></span></div>
+        <span class="version-badge" data-i18n="enterprise">企业版</span>
+      </div>
+      <div class="login-hero-copy">
+        <div class="eyebrow-light"><span></span><b data-i18n="heroEyebrow">数据驱动每一次选型决策</b></div>
+        <h1 data-i18n-html="heroTitle">看见卡车全生命周期<br>背后的<span>真实成本</span></h1>
+        <p data-i18n="heroText">融合购置、能源、维保、税费与残值数据，让燃油与纯电车型的运营价值清晰可比。</p>
+        <div class="login-benefits">
+          <div data-i18n-html="benefit1"><strong>6 大维度</strong><span>全生命周期成本拆解</span></div>
+          <div data-i18n-html="benefit2"><strong>多车同评</strong><span>燃油与纯电统一口径</span></div>
+          <div data-i18n-html="benefit3"><strong>一键报告</strong><span>专业评估结果随时分享</span></div>
+        </div>
+      </div>
+      <div class="login-truck-art" aria-hidden="true">
+        <svg viewBox="0 0 780 250" fill="none">
+          <path d="M30 207h720" stroke="currentColor" stroke-opacity=".16"/>
+          <path d="M145 66h336v128H145zM481 111h95l74 69v14H481z" stroke="currentColor" stroke-width="2"/>
+          <path d="M500 123h65l43 40H500zM172 89h280M172 110h204M172 155h280" stroke="currentColor" stroke-opacity=".5"/>
+          <circle cx="225" cy="194" r="34" fill="#102d3d" stroke="currentColor" stroke-width="2"/><circle cx="225" cy="194" r="14" stroke="currentColor"/>
+          <circle cx="559" cy="194" r="34" fill="#102d3d" stroke="currentColor" stroke-width="2"/><circle cx="559" cy="194" r="14" stroke="currentColor"/>
+          <path d="M78 207h45M658 207h56M105 66V45h355v21" stroke="currentColor" stroke-opacity=".5"/>
+          <circle cx="104" cy="47" r="4" fill="#36d6b0"/><path d="M104 47 44 104" stroke="#36d6b0" stroke-opacity=".5"/>
+        </svg>
+      </div>
+      <div class="login-brand-footer"><span data-i18n="brandFooter">大象汽车 · 数字化业务工具</span><span data-i18n="securityFooter">安全连接 · 数据加密存储</span></div>
+    </div>
+    <div class="login-form-panel">
+      <div class="login-language-switch" role="group" aria-label="Language"><button class="active" data-lang="zh">中文</button><span>/</span><button data-lang="en">English</button></div>
+      <div class="mobile-login-logo brand-logo"><span class="brand-mark"><svg><use href="#i-compare"/></svg></span><span>象驾 <b>TCO</b></span></div>
+      <form id="loginForm" class="login-card">
+        <div class="login-welcome" data-i18n="welcome">欢迎回来</div>
+        <h2 data-i18n="loginTitle">登录 TCO 工作台</h2>
+        <p class="login-subtitle" data-i18n="loginSubtitle">使用企业账号继续您的评估工作</p>
+        <label class="field-label" for="username" data-i18n="account">账号</label>
+        <div class="input-with-icon"><svg><use href="#i-user"/></svg><input id="username" type="text" value="demo@xiangjia.com" autocomplete="username" placeholder="请输入账号 / 邮箱"></div>
+        <div class="password-label"><label class="field-label" for="password" data-i18n="password">密码</label><a href="#" id="forgotLink" data-i18n="forgot">忘记密码？</a></div>
+        <div class="input-with-icon"><svg><use href="#i-lock"/></svg><input id="password" type="password" value="12345678" autocomplete="current-password" placeholder="请输入密码"><button class="password-toggle" type="button" aria-label="显示密码"><svg><use href="#i-eye"/></svg></button></div>
+        <span class="field-label" data-i18n="role">登录身份</span>
+        <div class="role-selector"><label class="selected"><input type="radio" name="loginRole" value="user" checked><svg><use href="#i-user"/></svg><span data-i18n="normalUser">普通用户</span></label><label><input type="radio" name="loginRole" value="admin"><svg><use href="#i-settings"/></svg><span data-i18n="admin">管理员</span></label></div>
+        <label class="remember-row"><input type="checkbox" checked><span data-i18n="remember">记住我的账号</span></label>
+        <button class="btn btn-primary login-submit" type="submit"><span data-i18n="loginButton">登录工作台</span><svg><use href="#i-chevron"/></svg></button>
+        <div class="demo-tip"><svg><use href="#i-spark"/></svg><span data-i18n="demoTip">界面预览已填充演示账号，点击登录即可体验</span></div>
+      </form>
+      <div class="login-support"><span data-i18n="loginHelp">登录遇到问题？</span><a href="mailto:support@example.com" data-i18n="contactAdmin">联系系统管理员</a></div>
+      <div class="login-copyright" data-i18n="copyright">© 2026 象驾科技 · 隐私政策 · 使用条款</div>
+    </div>
+  </section>
+
+  <div id="appView" class="app-view is-hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand brand-logo brand-logo-light"><span class="brand-mark"><svg><use href="#i-compare"/></svg></span><span>象驾 <b>TCO</b></span></div>
+      <div class="sidebar-workspace"><span class="workspace-avatar">象</span><div><strong>大象汽车亚太</strong><span>企业工作空间</span></div><svg><use href="#i-down"/></svg></div>
+      <nav class="main-nav">
+        <span class="nav-section-label">工作空间</span>
+        <button class="nav-item" data-page="dashboard"><svg><use href="#i-grid"/></svg><span>工作台总览</span></button>
+        <button class="nav-item active" data-page="compare"><svg><use href="#i-compare"/></svg><span>TCO 对比评估</span><span class="nav-active-dot"></span></button>
+        <button class="nav-item" data-page="vehicles"><svg><use href="#i-truck"/></svg><span>车型数据库</span><span class="nav-count">28</span></button>
+        <span class="nav-section-label nav-section-second">输出与管理</span>
+        <button class="nav-item" data-page="reports"><svg><use href="#i-report"/></svg><span>评估方案</span></button>
+        <button class="nav-item" data-page="settings"><svg><use href="#i-settings"/></svg><span>参数与设置</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><svg><use href="#i-help"/></svg><div><strong>需要帮助？</strong><span>查看使用指南与计算口径</span></div><svg class="help-arrow"><use href="#i-chevron"/></svg></div>
+        <div class="sidebar-user"><span class="user-avatar">陈</span><div><strong id="currentUserName">陈经理</strong><span id="currentRoleText">普通用户</span></div><button id="logoutBtn" title="退出登录"><svg><use href="#i-more"/></svg></button></div>
+      </div>
+    </aside>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="breadcrumb"><span>工作空间</span><svg><use href="#i-chevron"/></svg><strong id="breadcrumbCurrent">TCO 对比评估</strong></div>
+        <div class="topbar-actions">
+          <div class="country-switcher"><svg><use href="#i-globe"/></svg><div class="select-wrap"><select id="countrySelect" aria-label="国家或地区"><option value="CN">中国大陆</option><option value="SG">新加坡</option><option value="MY">马来西亚</option><option value="TH">泰国</option><option value="ID">印度尼西亚</option><option value="VN">越南</option><option value="LA">老挝</option><option value="KH">柬埔寨</option><option value="HK">中国香港</option><option value="MO">中国澳门</option><option value="JP">日本</option><option value="US">美国</option></select><svg><use href="#i-down"/></svg></div><span id="currencyBadge">CNY</span></div>
+          <div class="global-search"><svg><use href="#i-search"/></svg><input placeholder="搜索车型、方案或报告"><kbd>⌘ K</kbd></div>
+          <span class="sync-status"><i></i> 数据已同步</span>
+          <button class="icon-btn notification-btn" aria-label="通知"><svg><use href="#i-bell"/></svg><i></i></button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section id="page-compare" class="app-page active">
+          <div class="page-heading">
+            <div><div class="heading-kicker">TOTAL COST OF OWNERSHIP</div><h1>TCO 对比评估</h1><p>统一测算口径，比较多款车型在全生命周期内的综合持有成本。</p></div>
+            <div class="page-actions"><button class="btn btn-secondary" id="importSchemeBtn"><svg><use href="#i-upload"/></svg>导入方案</button><button class="btn btn-secondary" id="saveBtn"><svg><use href="#i-save"/></svg>保存方案</button><button class="btn btn-primary" id="exportBtn"><svg><use href="#i-download"/></svg>导出评估报告</button></div>
+          </div>
+
+          <section class="scenario-bar panel">
+            <div class="scenario-title"><span class="scenario-icon"><svg><use href="#i-file"/></svg></span><div><label for="scenarioName">评估方案</label><input id="scenarioName" value="6×4 牵引车选型对比"></div></div>
+            <div class="scenario-field"><label for="periodSelect">统一持有周期</label><div class="select-wrap"><select id="periodSelect"><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="4">4 年</option><option value="5" selected>5 年</option><option value="6">6 年</option><option value="7">7 年</option></select><svg><use href="#i-down"/></svg></div></div>
+            <div class="scenario-field"><label for="mileageInput">统一年度运营里程</label><div class="unit-input"><input id="mileageInput" type="number" min="1" step="1000" value="100000"><span>km / 年</span></div></div>
+            <div class="scenario-currency"><span>方案货币</span><strong id="scenarioCurrency">CNY · 人民币</strong></div>
+          </section>
+
+          <div class="section-heading vehicle-section-heading"><div><h2>对比车型 <span id="vehicleCount">3</span></h2><p>最多支持 5 款车型同屏对比</p></div><button class="text-btn" id="manageVehiclesBtn">管理已选车型 <svg><use href="#i-chevron"/></svg></button></div>
+          <section id="vehicleCards" class="vehicle-cards"></section>
+
+          <div class="analysis-tabs" role="tablist"><button class="active" data-tab="overview">成本总览</button><button data-tab="parameters">详细参数</button><button data-tab="yearly">逐年成本</button><button data-tab="sensitivity">敏感性分析</button><span></span><div class="unit-note" id="unitNote">金额单位：万 CNY</div></div>
+
+          <div id="tab-overview" class="analysis-tab active">
+            <section class="summary-cards">
+              <article class="summary-card primary-summary"><div class="summary-label"><span id="bestPeriodLabel">5 年净持有成本最优</span><svg><use href="#i-spark"/></svg></div><strong id="bestTotal">— <small class="money-unit">万 CNY</small></strong><p id="bestVehicleText">暂无车型</p></article>
+              <article class="summary-card"><div class="summary-label"><span>最优单车公里成本</span><span class="metric-icon"><svg><use href="#i-compare"/></svg></span></div><strong id="bestKm">— <small class="currency-unit">CNY / km</small></strong><p id="totalMileageText">按统一运营里程测算</p></article>
+              <article class="summary-card"><div class="summary-label"><span>最优车型累计能源成本</span><span class="metric-icon green"><svg><use href="#i-leaf"/></svg></span></div><strong id="bestEnergy">— <small class="money-unit">万 CNY</small></strong><p id="bestEnergyText">能源价格 × 里程 × 百公里能耗</p></article>
+              <article class="summary-card"><div class="summary-label"><span>最优车型期末残值</span><span class="metric-icon amber"><svg><use href="#i-clock"/></svg></span></div><strong id="bestResidual">— <small class="money-unit">万 CNY</small></strong><p id="bestResidualText">按逐年折损目标计算</p></article>
+            </section>
+
+            <div class="chart-grid">
+              <section class="panel chart-panel cost-chart-panel">
+                <div class="panel-heading"><div><h3>全生命周期成本对比</h3><p>净购置成本、能源、保养及税费构成</p></div><div class="chart-legend"><span><i class="legend-purchase"></i>净购置</span><span><i class="legend-energy"></i>能源</span><span><i class="legend-maintenance"></i>保养</span><span><i class="legend-other"></i>路税及保险</span></div></div>
+                <div class="stacked-chart" id="stackedChart"></div>
+              </section>
+              <section class="panel chart-panel donut-panel">
+                <div class="panel-heading"><div><h3>最优车型成本构成</h3><p id="donutSubtitle">—</p></div></div>
+                <div class="donut-wrap"><div class="donut-chart" id="donutChart"><div><strong>—</strong><span class="money-unit">万 CNY</span></div></div></div>
+                <div class="donut-legend" id="donutLegend"></div>
+              </section>
+            </div>
+
+            <section class="panel comparison-table-panel">
+              <div class="panel-heading"><div><h3>成本明细对比</h3><p>统一口径测算 · 含车辆残值抵扣</p></div><button class="text-btn" id="viewParamsBtn">查看全部参数 <svg><use href="#i-chevron"/></svg></button></div>
+              <div class="table-scroll"><table class="comparison-table" id="costTable"></table></div>
+            </section>
+            <div class="insight-banner"><span class="insight-icon"><svg><use href="#i-spark"/></svg></span><div><strong>计算口径与评估洞察</strong><p id="insightText">添加车型后自动生成评估结论。</p></div><button class="text-btn" id="formulaBtn">查看计算公式 <svg><use href="#i-chevron"/></svg></button></div>
+          </div>
+
+          <div id="tab-parameters" class="analysis-tab">
+            <section class="panel parameter-panel"><div class="panel-heading"><div><h3>详细测算参数</h3><p>统一方案参数与车型独立参数 · 修改后自动重新计算</p></div><button class="btn btn-secondary" id="editFirstVehicle"><svg><use href="#i-edit"/></svg>编辑首款车型</button></div><div class="table-scroll"><table class="comparison-table parameter-table" id="parameterTable"></table></div></section>
+          </div>
+
+          <div id="tab-yearly" class="analysis-tab">
+            <section class="panel yearly-panel"><div class="panel-heading"><div><h3>逐年成本与车辆价值</h3><p>保险费按当年期初车辆价值计算，累计成本包含截至当年的全部支出</p></div><div class="select-wrap yearly-vehicle-select"><select id="yearlyVehicleSelect"></select><svg><use href="#i-down"/></svg></div></div><div class="yearly-summary" id="yearlySummary"></div><div class="table-scroll"><table class="comparison-table yearly-table" id="yearlyTable"></table></div></section>
+          </div>
+
+          <div id="tab-sensitivity" class="analysis-tab">
+            <div class="sensitivity-grid"><section class="panel sensitivity-controls"><div class="panel-heading"><div><h3>变量模拟</h3><p>拖动滑块，观察关键变量对成本的影响</p></div></div><label class="range-label"><span>柴油价格</span><strong><b id="dieselRangeValue">7.00</b> 元/L</strong></label><input id="dieselRange" class="range-input" type="range" min="4" max="10" step="0.1" value="7"><div class="range-minmax"><span>4.00</span><span>10.00</span></div><label class="range-label"><span>充电均价</span><strong><b id="electricRangeValue">1.05</b> 元/kWh</strong></label><input id="electricRange" class="range-input green-range" type="range" min="0.4" max="2" step="0.05" value="1.05"><div class="range-minmax"><span>0.40</span><span>2.00</span></div><label class="range-label"><span>年行驶里程</span><strong><b id="mileageRangeValue">10.0</b> 万 km</strong></label><input id="mileageRange" class="range-input" type="range" min="3" max="20" step="0.5" value="10"><div class="range-minmax"><span>3.0</span><span>20.0</span></div><button class="btn btn-secondary reset-range">恢复基准参数</button></section><section class="panel sensitivity-chart-panel"><div class="panel-heading"><div><h3>年行驶里程 · TCO 变化趋势</h3><p>里程越高，纯电车型的能源成本优势越明显</p></div><span class="scenario-chip">基准场景</span></div><div class="line-chart"><div class="line-y"><span>350 万</span><span>250 万</span><span>150 万</span><span>50 万</span></div><svg viewBox="0 0 700 280" preserveAspectRatio="none"><path class="chart-gridline" d="M0 20H700M0 100H700M0 180H700M0 260H700"/><path class="line-diesel" d="M0 233 L140 203 L280 170 L420 133 L560 88 L700 28"/><path class="line-electric" d="M0 202 L140 175 L280 147 L420 117 L560 82 L700 46"/><path class="line-electric-alt" d="M0 208 L140 183 L280 156 L420 128 L560 96 L700 60"/><circle class="point-diesel" cx="560" cy="88" r="5"/><circle class="point-electric" cx="560" cy="82" r="5"/></svg><div class="line-x"><span>3 万</span><span>6 万</span><span>9 万</span><span>12 万</span><span>15 万</span><span>18 万 km/年</span></div></div><div class="line-legend"><span><i class="diesel-line"></i>解放 J7</span><span><i class="electric-line"></i>远程 星瀚 H</span><span><i class="electric-alt-line"></i>三一 江山 SE</span></div></section></div>
+          </div>
+        </section>
+
+        <section id="page-dashboard" class="app-page">
+          <div class="page-heading"><div><div class="heading-kicker">OVERVIEW</div><h1>上午好，陈经理</h1><p>这里是你最近的车型评估工作与成本洞察。</p></div><button class="btn btn-primary" id="newScenarioBtn"><svg><use href="#i-plus"/></svg>新建评估方案</button></div>
+          <section class="summary-cards dashboard-stats"><article class="summary-card"><div class="summary-label"><span>已收录车型</span><span class="metric-icon green"><svg><use href="#i-truck"/></svg></span></div><strong id="dashboardVehicleCount">0 <small>款</small></strong><p id="dashboardVehicleText">车型库中的实际车型</p></article><article class="summary-card"><div class="summary-label"><span>已保存方案</span><span class="metric-icon amber"><svg><use href="#i-report"/></svg></span></div><strong id="dashboardReportCount">0 <small>份</small></strong><p>与评估方案中的实际数量一致</p></article><article class="summary-card primary-summary"><div class="summary-label"><span>方案累计潜在节省</span><svg><use href="#i-spark"/></svg></div><strong id="dashboardSaving">0.00 <small>万 CNY</small></strong><p>按各方案最高与最优车型差额汇总</p></article></section>
+          <div class="dashboard-grid"><section class="panel"><div class="panel-heading"><div><h3>最近评估方案</h3><p>显示最近实际保存的评估方案</p></div><button class="text-btn" id="viewAllReports"><span>全部报告</span> <svg><use href="#i-chevron"/></svg></button></div><div class="recent-list" id="recentReportList"></div></section><section class="panel dashboard-tip"><span class="insight-icon"><svg><use href="#i-leaf"/></svg></span><h3>方案数据已联动</h3><p>工作台统计与最近记录均来自“评估方案”的实际数据。新建评估方案将清空当前对比内容，不会继承上一次方案的参数。</p><button class="text-btn" id="dashboardNewScenario">开始全新评估 <svg><use href="#i-chevron"/></svg></button></section></div>
+        </section>
+
+        <section id="page-vehicles" class="app-page">
+          <div class="page-heading"><div><div class="heading-kicker">VEHICLE DATABASE</div><h1>车型数据库</h1><p>集中管理已获取与导入的车型，后续评估可直接调用。</p></div><div class="page-actions"><button class="btn btn-secondary" id="downloadVehiclesBtn"><svg><use href="#i-download"/></svg>下载车型数据</button><button class="btn btn-primary open-add-vehicle"><svg><use href="#i-plus"/></svg>添加车型</button></div></div>
+          <section class="panel database-panel"><div class="database-toolbar"><div class="database-search"><svg><use href="#i-search"/></svg><input id="databaseSearchInput" placeholder="输入车型名称，自动筛选并置顶匹配结果"></div><div class="filter-pills"><button class="active">全部车型 <span>28</span></button><button>柴油 <span>12</span></button><button>纯电动 <span>16</span></button></div><select><option>最近更新</option><option>购置价格</option></select></div><div class="table-scroll"><table class="database-table"><thead><tr><th>品牌 / 车型</th><th>能源类型</th><th>车辆规格</th><th>购置价格</th><th>综合能耗</th><th>数据状态</th><th>更新时间</th><th></th></tr></thead><tbody><tr><td><div class="model-cell"><span class="model-logo">解</span><div><strong>解放 J7 领航版</strong><span>一汽解放</span></div></div></td><td><span class="energy-tag diesel"><i></i>柴油</span></td><td>6×4 · 560 马力</td><td>42.80 万元</td><td>32.5 L/100km</td><td><span class="complete-status"><svg><use href="#i-check"/></svg>参数完整</span></td><td>2026-11-20</td><td><button class="icon-btn small"><svg><use href="#i-more"/></svg></button></td></tr><tr><td><div class="model-cell"><span class="model-logo green">远</span><div><strong>远程 星瀚 H</strong><span>远程新能源商用车</span></div></div></td><td><span class="energy-tag electric"><i></i>纯电动</span></td><td>6×4 · 513 kWh</td><td>69.80 万元</td><td>138 kWh/100km</td><td><span class="complete-status"><svg><use href="#i-check"/></svg>参数完整</span></td><td>2026-11-20</td><td><button class="icon-btn small"><svg><use href="#i-more"/></svg></button></td></tr><tr><td><div class="model-cell"><span class="model-logo blue">三</span><div><strong>三一 江山 SE-588</strong><span>三一重卡</span></div></div></td><td><span class="energy-tag electric"><i></i>纯电动</span></td><td>6×4 · 437 kWh</td><td>65.50 万元</td><td>145 kWh/100km</td><td><span class="complete-status"><svg><use href="#i-check"/></svg>参数完整</span></td><td>2026-11-19</td><td><button class="icon-btn small"><svg><use href="#i-more"/></svg></button></td></tr><tr><td><div class="model-cell"><span class="model-logo amber">德</span><div><strong>德龙 X6000</strong><span>陕汽重卡</span></div></div></td><td><span class="energy-tag diesel"><i></i>柴油</span></td><td>6×4 · 560 马力</td><td>43.60 万元</td><td>33.0 L/100km</td><td><span class="complete-status"><svg><use href="#i-check"/></svg>参数完整</span></td><td>2026-11-18</td><td><button class="icon-btn small"><svg><use href="#i-more"/></svg></button></td></tr></tbody></table></div></section>
+        </section>
+
+        <section id="page-reports" class="app-page">
+          <div class="page-heading"><div><div class="heading-kicker">EVALUATION SCHEMES</div><h1>评估方案</h1><p>管理已保存的完整评估方案，支持检索、编辑、删除及生成报告。</p></div><button class="btn btn-primary quick-export"><svg><use href="#i-plus"/></svg>生成新报告</button></div>
+          <section class="panel reports-panel"><div class="database-toolbar"><div class="database-search"><svg><use href="#i-search"/></svg><input id="schemeSearchInput" placeholder="输入方案名称模糊搜索"></div><span class="scheme-count" id="schemeCount">0 个方案</span></div><div class="report-grid" id="reportGrid"><article class="report-card"><div class="report-preview"><span>TCO</span><svg><use href="#i-report"/></svg><i>PDF</i></div><h3>华东区域 6×4 牵引车选型</h3><p>3 款车型 · 12 页 · 陈经理</p><div><time>2026-11-21 09:50</time><button class="icon-btn small"><svg><use href="#i-download"/></svg></button></div></article><article class="report-card"><div class="report-preview green-preview"><span>TCO</span><svg><use href="#i-report"/></svg><i>PDF</i></div><h3>城配物流轻卡电动化评估</h3><p>4 款车型 · 15 页 · 陈经理</p><div><time>2026-11-20 16:35</time><button class="icon-btn small"><svg><use href="#i-download"/></svg></button></div></article><article class="report-card"><div class="report-preview amber-preview"><span>TCO</span><svg><use href="#i-report"/></svg><i>PDF</i></div><h3>西南山区重卡运营成本测算</h3><p>2 款车型 · 10 页 · 陈经理</p><div><time>2026-11-18 11:08</time><button class="icon-btn small"><svg><use href="#i-download"/></svg></button></div></article></div></section>
+        </section>
+
+        <section id="page-settings" class="app-page">
+          <div class="page-heading"><div><div class="heading-kicker">CALCULATION SETTINGS</div><h1>参数与设置</h1><p>设置默认测算口径与能源基准价格，新建方案时自动应用。</p></div><button class="btn btn-primary settings-save">保存设置</button></div>
+          <div class="settings-grid"><section class="panel settings-card"><div class="panel-heading"><div><h3>默认测算口径</h3><p>应用于所有新建评估方案</p></div></div><div class="settings-form"><label>默认持有周期<div class="select-wrap"><select><option>1 年</option><option>2 年</option><option>3 年</option><option>4 年</option><option selected>5 年</option><option>6 年</option><option>7 年</option></select><svg><use href="#i-down"/></svg></div></label><label>默认年行驶里程<div class="unit-input"><input value="100000"><span>km / 年</span></div></label><label>金额单位<div class="select-wrap"><select><option>人民币 · 万元</option></select><svg><use href="#i-down"/></svg></div></label><label>残值计算方式<div class="select-wrap"><select><option>按车型残值率</option><option>按固定残值</option></select><svg><use href="#i-down"/></svg></div></label></div></section><section class="panel settings-card"><div class="panel-heading"><div><h3>能源基准价格</h3><p>价格更新于 2026-11-21</p></div></div><div class="settings-form"><label>柴油价格<div class="unit-input"><input value="7.00"><span>元 / L</span></div></label><label>公共充电均价<div class="unit-input"><input value="1.05"><span>元 / kWh</span></div></label><label>谷电价格<div class="unit-input"><input value="0.45"><span>元 / kWh</span></div></label><label>价格区域<div class="select-wrap"><select><option>华东区域</option><option>华南区域</option></select><svg><use href="#i-down"/></svg></div></label></div></section></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop is-hidden"></div>
+  <section id="vehicleModal" class="modal vehicle-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="vehicleModalTitle">
+    <div class="modal-header"><div><h2 id="vehicleModalTitle">添加对比车型</h2><p>选择一种方式快速完善车辆参数</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="modal-source-tabs"><button class="active" data-source="library"><svg><use href="#i-search"/></svg><strong>调取车型库</strong><span>查询已录入车型</span></button><button data-source="ai"><svg><use href="#i-spark"/></svg><strong>AI 校验参数</strong><span>本机 AI 接口预留</span></button><button data-source="file"><svg><use href="#i-upload"/></svg><strong>导入配置</strong><span>批量填充参数</span></button><button data-source="manual"><svg><use href="#i-edit"/></svg><strong>手动录入</strong><span>自定义车型数据</span></button></div>
+    <div id="source-library" class="source-panel active"><div class="auto-search-box"><svg><use href="#i-search"/></svg><input id="librarySearchInput" placeholder="输入品牌或车型关键词查询车型库"><button class="btn btn-primary" id="searchLibraryBtn">查询车型</button></div><div class="library-results" id="libraryResults"></div><div class="data-source-note"><svg><use href="#i-check"/></svg>确认后完整调取已录入的购置、运营、保险和折损参数</div></div>
+    <div id="source-ai" class="source-panel"><div class="ai-window"><div class="ai-window-top"><span><svg><use href="#i-spark"/></svg></span><div><strong>本机 AI 参数校验窗口</strong><p>已预留本机 AI 调用接口，可复制完整参数与校验指令</p></div><span class="ai-status">接口预留</span></div><label>选择待校验车型<div class="select-wrap ai-vehicle-select"><select id="aiVehicleSelect"></select><svg><use href="#i-down"/></svg></div></label><textarea id="aiPrompt" rows="7" readonly placeholder="选择车型后生成参数与校验指令"></textarea><div class="ai-actions"><button class="btn btn-secondary" id="copyAiPrompt"><svg><use href="#i-file"/></svg>一键复制参数</button><button class="btn btn-primary" id="runAiCheck"><svg><use href="#i-spark"/></svg>调用本机 AI 校验</button></div><div class="ai-feedback" id="aiFeedback"><strong>AI 校验建议</strong><p>调用后将在这里显示参数合理性与建议反馈。</p></div></div></div>
+    <div id="source-file" class="source-panel"><button class="large-dropzone modal-dropzone" id="chooseFileBtn"><span><svg><use href="#i-upload"/></svg></span><strong>点击选择或拖拽配置文件</strong><p>支持 .csv / .json，系统会逐行校验全部必填参数</p></button><input id="configFileInput" type="file" accept=".csv,.json" hidden><div class="template-download"><svg><use href="#i-file"/></svg><div><strong>第一次导入？</strong><span>使用标准模板可以确保字段准确匹配</span></div><button class="text-btn">下载模板 <svg><use href="#i-download"/></svg></button></div><div id="fileChosen" class="file-chosen is-hidden"><svg><use href="#i-file"/></svg><span></span><svg><use href="#i-check"/></svg></div></div>
+    <div id="source-manual" class="source-panel manual-source-panel">
+      <div class="form-section-title">车辆信息</div>
+      <div class="manual-form"><label>车辆品牌<input id="manualBrand" placeholder="如：远程"></label><label>车型名称<input id="manualName" placeholder="如：星瀚 H"></label><label>能源类型<div class="select-wrap"><select id="manualEnergy"><option value="electric">纯电动</option><option value="diesel">柴油</option></select><svg><use href="#i-down"/></svg></div></label><label>驱动形式<div class="select-wrap"><select id="manualDrive"><option>6×4</option><option>4×2</option><option>8×4</option></select><svg><use href="#i-down"/></svg></div></label></div>
+      <div class="form-section-title">购置成本 <span class="manual-currency">金额单位：万 CNY</span></div>
+      <div class="manual-form"><label>二类底盘购置成本<input id="manualChassis" type="number" min="0" value="50.00"></label><label>上装购置成本<input id="manualBody" type="number" min="0" value="15.00"></label><label>政府购车补贴<input id="manualSubsidy" type="number" min="0" value="3.00"></label><label>上牌费用<input id="manualRegistration" type="number" min="0" value="1.20"></label></div>
+      <div class="form-section-title">年度运营参数</div>
+      <div class="manual-form"><label>燃油 / 充电价格<input id="manualEnergyPrice" type="number" min="0" step="0.01" value="1.05"></label><label>每百公里电耗 / 油耗<input id="manualConsumption" type="number" min="0" step="0.1" value="138"></label><label>每年路税<input id="manualRoadTax" type="number" min="0" value="0.80"></label><label>每年保养费用<input id="manualMaintenance" type="number" min="0" value="3.30"></label><label>保险费率（按当年车辆价值）<input id="manualInsurance" type="number" min="0" step="0.1" value="3.0"><span class="field-unit">%</span></label></div>
+      <div class="form-section-title">5 年折损率目标 <span>第 6、7 年默认沿用第 5 年</span></div>
+      <div class="depreciation-inputs"><label>第 1 年<input id="manualDep1" type="number" min="0" max="100" value="15"></label><label>第 2 年<input id="manualDep2" type="number" min="0" max="100" value="12"></label><label>第 3 年<input id="manualDep3" type="number" min="0" max="100" value="10"></label><label>第 4 年<input id="manualDep4" type="number" min="0" max="100" value="8"></label><label>第 5 年<input id="manualDep5" type="number" min="0" max="100" value="8"><span>%</span></label></div>
+      <p class="manual-tip">保险费率默认值随能源类型切换：纯电动车 3.0%，柴油车 2.5%。所有金额均使用当前国家或地区货币。</p>
+    </div>
+    <div id="vehicleFormError" class="form-error is-hidden" role="alert"></div>
+    <div class="modal-footer"><span><svg><use href="#i-save"/></svg>添加至当前方案；录入车型库需单独确认</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmAddVehicle"><svg><use href="#i-plus"/></svg><span>调取选中车型</span></button></div></div>
+  </section>
+
+  <section id="exportModal" class="modal export-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-header"><div><h2 id="exportModalTitle">导出评估报告</h2><p>生成专业、完整的 TCO 对比分析文档</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="export-body"><div class="report-format-options"><label class="format-option selected"><input type="radio" name="format" checked><span class="format-icon pdf">PDF</span><div><strong>PDF 评估报告</strong><p>适合汇报、归档与对外分享</p></div><span class="radio-check"><svg><use href="#i-check"/></svg></span></label><label class="format-option"><input type="radio" name="format"><span class="format-icon excel">XLS</span><div><strong>Excel 成本明细</strong><p>适合二次计算与数据处理</p></div><span class="radio-check"><svg><use href="#i-check"/></svg></span></label></div><h3 class="export-section-title">选择导出内容 <span>默认仅导出成本总览</span></h3><div class="export-checks export-section-options"><label><input type="checkbox" value="overview" checked><span><strong>成本总览</strong><small>汇总指标、成本明细与对比图</small></span></label><label><input type="checkbox" value="parameters"><span><strong>详细参数</strong><small>购置、运营、保险与折损参数</small></span></label><label><input type="checkbox" value="yearly"><span><strong>逐年成本</strong><small>各车型每年成本与残值</small></span></label><label><input type="checkbox" value="sensitivity"><span><strong>敏感性分析</strong><small>不同年度里程下的 TCO 趋势</small></span></label></div><div class="export-info"><svg><use href="#i-report"/></svg><span id="exportPageEstimate">预计生成 1 页 · 报告包含企业标识、数据日期与计算口径</span></div></div>
+    <div class="modal-footer"><span>按勾选内容生成对应章节</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmExport"><svg><use href="#i-download"/></svg>生成并下载</button></div></div>
+  </section>
+
+  <aside id="editDrawer" class="edit-drawer is-hidden" aria-labelledby="editDrawerTitle"><div class="drawer-header"><div><span>车型 TCO 基础参数</span><h2 id="editDrawerTitle">—</h2></div><button class="icon-btn drawer-close"><svg><use href="#i-close"/></svg></button></div><div class="drawer-content" id="editDrawerContent"></div><div class="drawer-footer drawer-footer-three"><button class="btn btn-secondary drawer-close">取消</button><button class="btn btn-primary" id="saveVehicleParams">保存并计算</button><button class="btn btn-record" id="recordVehicleFromDrawer"><svg><use href="#i-save"/></svg>录入车型库</button></div></aside>
+
+  <section id="saveSchemeModal" class="modal scheme-modal is-hidden" role="dialog" aria-modal="true"><div class="modal-header"><div><h2>保存评估方案</h2><p>保存全部车型配置、参与对比状态及计算结果</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="scheme-modal-body"><label class="scheme-name-label">方案名称（必填）<div class="scheme-name-row"><input id="schemeSaveName" placeholder="请输入或自动生成方案名称"><button class="btn btn-secondary" id="autoSchemeName" type="button">自动命名</button></div></label><div class="version-summary" id="versionSummary"></div><div class="version-diff" id="versionDiff"></div><div id="saveSchemeError" class="form-error is-hidden"></div></div><div class="modal-footer"><span>名称规则：对比车型名称 + 保存日期 + 版本序号</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmSaveScheme">确认保存方案</button></div></div></section>
+
+  <section id="importSchemeModal" class="modal scheme-modal is-hidden" role="dialog" aria-modal="true"><div class="modal-header"><div><h2>导入已保存方案</h2><p>从输出与管理中搜索并选择完整评估方案</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="scheme-modal-body"><div class="database-search modal-search"><svg><use href="#i-search"/></svg><input id="importSchemeSearch" placeholder="搜索方案名称"></div><div class="selection-list" id="importSchemeList"></div></div><div class="modal-footer"><span>导入后可继续编辑并保存新版本</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmImportScheme">导入选中方案</button></div></div></section>
+
+  <section id="manageVehiclesModal" class="modal scheme-modal is-hidden" role="dialog" aria-modal="true"><div class="modal-header"><div><h2>管理参与对比车型</h2><p>已录入车型保留在方案中，勾选需要参与本次对比的车型</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="scheme-modal-body"><div class="selection-list" id="manageVehicleList"></div><div id="manageVehicleError" class="form-error is-hidden"></div></div><div class="modal-footer"><span id="manageVehicleCount">已选择 0 款</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmManageVehicles">确认并重新计算</button></div></div></section>
+
+  <section id="downloadVehiclesModal" class="modal scheme-modal is-hidden" role="dialog" aria-modal="true"><div class="modal-header"><div><h2>下载车型数据</h2><p>搜索并勾选需要导出的已存档车型</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="scheme-modal-body"><div class="database-search modal-search"><svg><use href="#i-search"/></svg><input id="downloadVehicleSearch" placeholder="搜索车型名称"></div><div class="selection-list" id="downloadVehicleList"></div><div id="downloadVehicleError" class="form-error is-hidden"></div></div><div class="modal-footer"><span id="downloadVehicleCount">已选择 0 款</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmDownloadVehicles">下载选中车型</button></div></div></section>
+
+  <section id="reportSchemeModal" class="modal scheme-modal is-hidden" role="dialog" aria-modal="true"><div class="modal-header"><div><h2>选择报告来源方案</h2><p>第一步：选取一个已保存评估方案</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="scheme-modal-body"><div class="database-search modal-search"><svg><use href="#i-search"/></svg><input id="reportSchemeSearch" placeholder="搜索方案名称"></div><div class="selection-list" id="reportSchemeList"></div><div id="reportSchemeError" class="form-error is-hidden"></div></div><div class="modal-footer"><span>第二步将选择具体导出内容</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmReportScheme">下一步：选择导出内容</button></div></div></section>
+
+  <section id="resetModal" class="modal reset-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-header"><div><h2 id="resetModalTitle" data-i18n="resetTitle">重置登录密码</h2><p data-i18n="resetSubtitle">通过企业邮箱验证后设置新密码</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div>
+    <form id="resetForm" class="reset-form"><label><span data-i18n="resetAccount">企业账号 / 邮箱</span><input id="resetAccount" type="email" value="demo@xiangjia.com" required></label><label><span data-i18n="resetCode">邮箱验证码</span><div class="verification-row"><input id="resetCode" inputmode="numeric" placeholder="演示验证码：123456" required><button class="btn btn-secondary" type="button" id="sendCodeBtn" data-i18n="sendCode">获取验证码</button></div></label><label><span data-i18n="newPassword">新密码</span><input id="newPassword" type="password" placeholder="至少 8 位，包含字母和数字" required></label><label><span data-i18n="confirmPassword">确认新密码</span><input id="confirmPassword" type="password" placeholder="再次输入新密码" required></label><div id="resetError" class="form-error is-hidden"></div><button class="btn btn-primary reset-submit" type="submit" data-i18n="resetSubmit">确认修改并返回登录</button></form>
+  </section>
+
+  <section id="recordModal" class="modal confirm-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle"><div class="modal-header"><div><h2 id="recordModalTitle">录入车型库</h2><p>保存完整 TCO 参数，供后续方案直接查询和调取</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="confirm-content"><span class="record-icon"><svg><use href="#i-save"/></svg></span><p>确认将 <strong id="recordVehicleName"></strong> 录入车型库吗？<small>同名车型不会被重复录入。</small></p></div><div class="modal-footer"><span>保存当前显示的全部参数</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-primary" id="confirmRecordVehicle">确认录入</button></div></div></section>
+
+  <section id="deleteModal" class="modal confirm-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle"><div class="modal-header"><div><h2 id="deleteModalTitle">移除对比车型</h2><p id="deleteModalDescription">车型将从当前方案移除，此操作可在重新添加后恢复。</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="confirm-content"><span class="warning-icon"><svg><use href="#i-trash"/></svg></span><p>确定移除 <strong id="deleteVehicleName"></strong> 吗？</p></div><div class="modal-footer"><span>不会影响已保存的历史报告</span><div><button class="btn btn-secondary modal-close">取消</button><button class="btn btn-danger" id="confirmDelete">确认移除</button></div></div></section>
+
+  <section id="formulaModal" class="modal formula-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="formulaTitle"><div class="modal-header"><div><h2 id="formulaTitle">TCO 计算公式</h2><p>所有金额以当前方案货币计算，结果单位为该货币的万单位</p></div><button class="icon-btn modal-close"><svg><use href="#i-close"/></svg></button></div><div class="formula-content"><div><span>01</span><p><strong>年度能源成本</strong>能源价格 × 年行驶里程 × 百公里能耗 ÷ 100</p></div><div><span>02</span><p><strong>年度保险成本</strong>保险费率 × 当年期初车辆价值</p></div><div><span>03</span><p><strong>年度使用成本</strong>能源成本 + 保险成本 + 路税 + 保养费用</p></div><div><span>04</span><p><strong>累计持有成本</strong>底盘 + 上装 − 政府补贴 + 上牌费用 + 各年使用成本之和</p></div><div><span>05</span><p><strong>考虑残值的累计持有成本</strong>累计持有成本 − 期末车辆残值</p></div><p class="formula-note">车辆价值按年度折损率逐年递减；第 6、7 年默认沿用第 5 年折损率。保险费率对柴油车与纯电动车分别设置。</p></div></section>
+  <div id="toast" class="toast"><span><svg><use href="#i-check"/></svg></span><div><strong></strong><p></p></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
